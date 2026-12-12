@@ -40,6 +40,27 @@ def test_bot_module_imports():
             "AnthropicLLMService",
             "CartesiaTTSService",
         ),
+        (
+            {
+                "STT_PROVIDER": "deepgram",
+                "DEEPGRAM_API_KEY": "dg-test",
+                "TTS_PROVIDER": "edge",
+                "TTS_VOICE": "vi-VN-HoaiMyNeural",
+            },
+            "DeepgramSTTService",
+            "OpenAILLMService",
+            "EdgeTTSService",
+        ),
+        (
+            {
+                "STT_PROVIDER": "deepgram",
+                "DEEPGRAM_API_KEY": "dg-test",
+                "TTS_PROVIDER": "gtts",
+            },
+            "DeepgramSTTService",
+            "OpenAILLMService",
+            "GTTSService",
+        ),
     ],
 )
 def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):

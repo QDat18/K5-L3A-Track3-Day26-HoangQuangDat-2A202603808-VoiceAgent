@@ -95,6 +95,15 @@ def build_tts(cfg: AgentConfig):
                 **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
             ),
         )
+    if cfg.tts_provider == "edge":
+        from .edge_tts import DEFAULT_EDGE_VOICE, EdgeTTSService
+
+        voice = DEFAULT_EDGE_VOICE if cfg.tts_voice in ("", "marin") else cfg.tts_voice
+        return EdgeTTSService(voice=voice, speed=cfg.tts_speed)
+    if cfg.tts_provider == "gtts":
+        from .gtts_service import GTTSService
+
+        return GTTSService(language=cfg.language, speed=cfg.tts_speed)
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")
 
 

@@ -54,6 +54,9 @@ def cmd_check(args: argparse.Namespace) -> int:
 
 def ping_provider(cfg, provider: str) -> tuple[bool, str]:
     """Gọi một API rẻ (liệt kê model) để xác nhận key dùng được. Không tốn token."""
+    if provider in ("edge", "gtts"):
+        return True, f"không cần API key ({provider})"
+
     import httpx
 
     key = cfg.api_key(provider)
